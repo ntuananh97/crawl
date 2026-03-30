@@ -1,0 +1,17 @@
+{
+  "name": "crawl",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "crawl.js",
+  "scripts": {
+    "crawl": "node crawl.js",
+    "save-auth": "node save-auth.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "playwright": "^1.51.0"
+  }
+}
