@@ -11,18 +11,18 @@ import { join, resolve } from 'node:path';
  * Bắt buộc đóng hết cửa sổ Cốc Cốc (và tiến trình nền nếu có) trước khi chạy crawl/save-auth.
  */
 export const CONFIGURATION = {
-  URL: 'https://learning.oreilly.com/library/view/micro-frontends-in/9781617296871/OEBPS/Text/full_toc.xhtml',
+  URL: 'https://metruyenchu.com.vn/tro-choi-nay-cung-qua-chan-that/chuong-275-uEHOxfZU7cVo',
   loginUrl: 'https://www.oreilly.com',
-  /** Một file PDF gộp tất cả chương (mỗi chương bắt đầu trang mới). */
-  outputPdf: 'output.pdf',
+  /** Một file JSON chứa metadata + danh sách chương đã crawl. */
+  outputJson: 'output.json',
   authStateFile: 'auth.json',
 
-  useCocCoc: true,
+  useCocCoc: false,
   /** Để trống: tự tìm trên Windows; hoặc ví dụ: C:\\Program Files\\CocCoc\\Browser\\Application\\browser.exe */
   browserExecutablePath: 'C:\\Program Files\\CocCoc\\Browser\\Application\\browser.exe',
 
   /** true: dùng profile Cốc Cốc đã đăng nhập sẵn (không cần auth.json). false: dùng Chromium tạm + auth.json */
-  usePersistentProfile: true,
+  usePersistentProfile: false,
   /**
    * Thư mục User Data của Cốc Cốc (cùng cấp với thư mục "Default", có file "Local State").
    * Để trống: Windows — %LOCALAPPDATA%\\CocCoc\\Browser\\User Data
@@ -33,22 +33,19 @@ export const CONFIGURATION = {
   crawlHeadless: false,
 
   /** Sau khi domcontentloaded, chờ (ms) rồi mới đọc nội dung (lazy load). */
-  waitAfterLoadMs: 10_000,
+  waitAfterLoadMs: 500,
 
   /** Selector vùng nội dung chính (O’Reilly reader: #sbo-rt-content). */
-  contentRootSelector: '#sbo-rt-content',
+  contentRootSelector: '.truyen',
 
   /**
    * Link sang chương tiếp (O’Reilly: thẻ a.orm-Link-root có span caret “next”).
    * Khi không còn phần tử này → coi như chương cuối, dừng lặp.
    */
-  nextChapterSelector: 'a.orm-Link-root:has(span[class*="_next_"])',
+  nextChapterSelector: 'a.next',
 
-  /** Tối đa số chương xuất PDF (tránh lặp vô hạn nếu selector lỗi). */
-  maxChapterIterations: 20,
-
-  /** Sau setContent PDF: tối đa chờ (ms) để ảnh tải xong trước khi in PDF. */
-  pdfImageLoadTimeoutMs: 180_000,
+  /** Tối đa số chương xuất JSON (tránh lặp vô hạn nếu selector lỗi). */
+  maxChapterIterations: 10,
 };
 
 export function resolveAuthStatePath() {
